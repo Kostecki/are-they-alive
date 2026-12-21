@@ -33,13 +33,13 @@ RUN pnpm run build
 
 # Just the Node binary, without debug symbols (~20MB). The official image's
 # npm, yarn and headers aren't needed at runtime.
-FROM node:26.15.0-alpine3.24 AS node
+FROM node:26.15.1-alpine3.24 AS node
 RUN apk add --no-cache binutils && strip /usr/local/bin/node
 
 # Final runtime image: Nitro's .output is self-contained, no node_modules needed.
 # Alpine (musl) is safe because the output has no native modules; keep its
 # version in step with the node image above.
-FROM alpine:3.25.0 AS runner
+FROM alpine:3.25.1 AS runner
 # Node bundles its own CA certificates and time zone data, so it only needs
 # the C++ runtime (plus libatomic, which the x86_64 build links); tini runs
 # as PID 1
