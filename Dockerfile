@@ -1,7 +1,7 @@
 # Base for dev/build. Runs on the build machine's own platform even for
 # cross-platform builds: the output is plain JS (no native modules), so only
 # the runner stage needs the target platform, and the build skips QEMU.
-FROM --platform=$BUILDPLATFORM node:26.15.0-slim AS base
+FROM --platform=$BUILDPLATFORM node:26.15.1-slim AS base
 WORKDIR /are-they-alive
 
 # Install the pnpm version from package.json's packageManager field, kept current by Renovate
